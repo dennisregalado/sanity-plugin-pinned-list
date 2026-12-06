@@ -86,10 +86,11 @@ export function pinnedDocumentList(
   const pinnedChildren = new Map(pinnedItems.map((item) => [item.id, item.child]))
 
   // Pinned rows open their own child. Every other id is a document of this type: a row, a new
-  // document, or a link from elsewhere.
+  // document, or a link from elsewhere. `defaultDocument` applies the structure tool's
+  // `defaultDocumentNode`, so document views (e.g. a preview tab) show as in the Studio's own lists.
   const child: ChildResolver = (itemId, options) => {
     if (!pinnedChildren.has(itemId)) {
-      return S.document().schemaType(schemaType).documentId(itemId)
+      return S.defaultDocument({documentId: itemId, schemaType})
     }
     const pinnedChild = pinnedChildren.get(itemId)
     return typeof pinnedChild === 'function' ? pinnedChild(itemId, options) : pinnedChild

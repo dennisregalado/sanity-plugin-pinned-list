@@ -132,6 +132,10 @@ Studio v6 and v7), so a Studio upgrade may need a plugin update.
 `pinnedDocumentList` returns a child resolver that the Studio re-resolves when the pane's sort or
 layout changes, so the ⋯ menu's checkmarks follow the saved choice.
 
+Documents open with `S.defaultDocument()`, so the structure tool's `defaultDocumentNode` applies
+(document views such as a preview tab show as they do in the Studio's own lists). Pinned rows open
+whatever child you give them.
+
 ## License
 
 MIT © Dennis Regalado

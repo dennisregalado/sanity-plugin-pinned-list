@@ -1,6 +1,6 @@
 {
   "name": "sanity-plugin-pinned-list",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A Sanity structure pane with fixed rows above a full document list: search, paging, live updates, perspectives and the sort and layout menu",
   "keywords": [
     "sanity",
