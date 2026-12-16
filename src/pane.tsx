@@ -202,7 +202,7 @@ export function PinnedListPane({childItemId, isActive, title, options, ref}: Pro
             onlyShowSelectionWhenActive
             overscan={10}
             paddingBottom={1}
-            paddingLeft={3}
+            paddingX={3}
             renderItem={renderItem}
             wrapAround={false}
           />
