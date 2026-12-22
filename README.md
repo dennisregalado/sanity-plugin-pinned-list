@@ -38,9 +38,10 @@ npm install sanity-plugin-pinned-list
 
 ### Compatibility
 
-| sanity-plugin-pinned-list | Sanity Studio | React  | @sanity/ui | @sanity/icons |
-| ------------------------- | ------------- | ------ | ---------- | ------------- |
-| 0.x                       | ≥ 6.27        | ≥ 19.2 | 4.x        | 5.x           |
+| sanity-plugin-pinned-list | Sanity Studio | React    | @sanity/ui | @sanity/icons |
+| ------------------------- | ------------- | -------- | ---------- | ------------- |
+| 1.x                       | 6.27+ and 7.x | ≥ 19.2.2 | 4.x        | 5.x           |
+| 0.x                       | 6.x, ≥ 6.27   | ≥ 19.2   | 4.x        | 5.x           |
 
 `sanity` already installs `@sanity/ui`, `@sanity/icons` and `styled-components`; the plugin uses
 the Studio's own copies.

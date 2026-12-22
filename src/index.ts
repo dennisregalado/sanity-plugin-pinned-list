@@ -1,3 +1,4 @@
+import '@sanity/ui/styles.css'
 import {AddIcon} from '@sanity/icons/Add'
 import {distinctUntilChanged, map, type Observable} from 'rxjs'
 import type {

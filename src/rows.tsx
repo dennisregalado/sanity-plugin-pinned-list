@@ -77,6 +77,7 @@ function useCount(typeName: string | undefined) {
   useEffect(() => {
     if (!typeName) return undefined
     const subscription = documentPreviewStore
+      // oxlint-disable-next-line typescript/no-deprecated -- `observeDocumentCount` doesn't exist before Studio 7
       .unstable_observeDocumentCount(typeName, perspectiveStack, {
         tag: 'pinned-list.counts',
         variant,
