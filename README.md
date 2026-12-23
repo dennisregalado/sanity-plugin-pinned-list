@@ -116,6 +116,10 @@ structureTool({
 - **`filter`** narrows the documents, for example
   `` `_type == "product" && store.status == "active"` ``. Keep it to plain conditions without
   joins or subqueries: the live updates listen with it.
+- **Count badge:** without a `filter` the pane lists every document of `schemaType`, so the list
+  item that opens it can show their count: `S.listItem().schemaType('maker').showCount()`. The
+  count is the type's documents, not the pinned rows. A `filter` withholds it, since the count
+  would disagree with the list.
 - **`defaultOrdering`** sorts string fields case-insensitively and datetime fields as dates, unless
   an entry sets its own `mapWith`.
 - **`create: false`** removes the + button, for documents editors don't create, such as form
