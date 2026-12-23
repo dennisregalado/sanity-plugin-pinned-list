@@ -13,6 +13,7 @@ import type {
   StructureBuilder,
 } from 'sanity/structure'
 
+import {markWholeTypeList} from './count'
 import {restoreDefaultItems, withSelectedState} from './menu'
 import {PinnedListPane, type PinnedListPaneOptions} from './pane'
 import type {PinnedItem} from './rows'
@@ -73,7 +74,7 @@ export function pinnedDocumentList(
     title,
     schemaType,
     pinned,
-    filter = '_type == $type',
+    filter,
     params,
     defaultOrdering = DEFAULT_ORDERING,
     create = true,
@@ -115,7 +116,7 @@ export function pinnedDocumentList(
       settingsId: id,
       settingsLoaded: settings.loaded,
       schemaType,
-      filter,
+      filter: filter ?? '_type == $type',
       params: {type: schemaType, ...params},
       ordering: sortBy,
       layout,
@@ -146,12 +147,17 @@ export function pinnedDocumentList(
     )
   }
 
-  // Rebuilt when the sort or layout changes, so the menu's checkmarks follow them
-  return () =>
-    getPaneSettings(id).pipe(
-      distinctUntilChanged((a, b) => JSON.stringify(a) === JSON.stringify(b)),
-      map(build),
-    )
+  // Rebuilt when the sort or layout changes, so the menu's checkmarks follow them. Without a
+  // filter it lists the whole type, so the list item that opens it can `showCount()`.
+  return markWholeTypeList(
+    () =>
+      getPaneSettings(id).pipe(
+        distinctUntilChanged((a, b) => JSON.stringify(a) === JSON.stringify(b)),
+        map(build),
+      ),
+    schemaType,
+    filter,
+  )
 }
 
 function serializeMenuItem(item: MenuItem | MenuItemBuilder, index: number): MenuItem {
